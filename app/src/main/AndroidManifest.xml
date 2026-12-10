@@ -33,6 +33,11 @@
             </intent-filter>
         </service>
 
+        <service
+            android:name=".notification.ListenerWatchdogJobService"
+            android:exported="true"
+            android:permission="android.permission.BIND_JOB_SERVICE" />
+
         <receiver
             android:name=".notification.PendingTransactionActionReceiver"
             android:exported="false" />

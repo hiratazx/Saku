@@ -15,6 +15,8 @@ import androidx.lifecycle.compose.collectAsStateWithLifecycle
 import androidx.lifecycle.viewmodel.compose.viewModel
 import com.saku.finance.domain.model.ThemeMode
 import com.saku.finance.domain.util.FinanceCalculator
+import com.saku.finance.notification.ListenerWatchdogJobService
+import com.saku.finance.notification.PaymentNotificationListenerService
 import com.saku.finance.notification.PendingNotificationContract
 import com.saku.finance.ui.SakuApp
 import com.saku.finance.ui.SakuViewModel
@@ -73,6 +75,16 @@ class MainActivity : ComponentActivity() {
                 )
             }
         }
+    }
+
+    override fun onResume() {
+        super.onResume()
+        // Android can leave a notification listener unbound after a process death,
+        // force-stop, or long idle period. A fresh bind here makes opening Saku a
+        // reliable recovery path.
+        PaymentNotificationListenerService.forceRebind(this)
+        // Access may have been granted or revoked while the app was in the background.
+        ListenerWatchdogJobService.sync(this)
     }
 
     override fun onNewIntent(intent: Intent) {

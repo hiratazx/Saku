@@ -2,6 +2,7 @@ package com.saku.finance.ui.components
 
 import android.Manifest
 import android.os.Build
+import android.widget.Toast
 import androidx.activity.compose.rememberLauncherForActivityResult
 import androidx.activity.result.contract.ActivityResultContracts
 import androidx.compose.foundation.background
@@ -35,6 +36,7 @@ import androidx.lifecycle.Lifecycle
 import androidx.lifecycle.LifecycleEventObserver
 import androidx.lifecycle.compose.LocalLifecycleOwner
 import com.saku.finance.notification.NotificationAccess
+import com.saku.finance.notification.PaymentNotificationListenerService
 import com.saku.finance.ui.theme.LocalSakuColors
 
 @Composable
@@ -142,6 +144,36 @@ fun AutoDetectSettingsCard(
                 style = MaterialTheme.typography.labelMedium,
                 color = sakuColors.warning
             )
+        }
+
+        if (autoDetectEnabled && listenerEnabled) {
+            Spacer(modifier = Modifier.height(8.dp))
+            Text(
+                text = "Jika deteksi berhenti setelah beberapa jam atau setelah aplikasi " +
+                    "dihentikan paksa, sambungkan ulang tanpa reboot.",
+                style = MaterialTheme.typography.bodySmall,
+                color = sakuColors.mutedText
+            )
+            Row(
+                modifier = Modifier.fillMaxWidth(),
+                horizontalArrangement = Arrangement.End
+            ) {
+                TextButton(
+                    onClick = {
+                        PaymentNotificationListenerService.forceRebind(context)
+                        Toast.makeText(
+                            context,
+                            "Koneksi deteksi disegarkan.",
+                            Toast.LENGTH_SHORT
+                        ).show()
+                    }
+                ) {
+                    Text(
+                        text = "Sambungkan ulang deteksi",
+                        style = MaterialTheme.typography.labelMedium
+                    )
+                }
+            }
         }
 
         Spacer(modifier = Modifier.height(8.dp))

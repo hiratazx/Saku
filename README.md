@@ -22,6 +22,7 @@ Aplikasi pencatat pemasukan, pengeluaran, dan pengatur anggaran bulanan dengan a
 - Jika notifikasi menyebut biaya admin secara terpisah, biaya tersebut ditambahkan ke nominal transaksi. Jika notifikasi sudah mencantumkan total, total itulah yang dipakai.
 - Parser bersifat heuristik dan sengaja konservatif: OTP, promo, top up, transaksi gagal, dan notifikasi tanpa nominal diabaikan. Format bank yang belum dikenali tetap dapat dicatat manual.
 - Seluruh pemrosesan terjadi di perangkat; isi notifikasi tidak diunggah ke server.
+- Android kadang melepas koneksi layanan pembaca notifikasi setelah aplikasi lama tidak aktif, dihentikan paksa, atau diperbarui. Saku menghubungkan ulang layanan saat aplikasi dibuka dan secara berkala di latar belakang. Jika deteksi tetap berhenti, tekan **Sambungkan ulang deteksi** di kartu pengaturan. Pada Android 13 ke bawah, reboot masih mungkin diperlukan dalam kasus langka. Pada perangkat dengan manajemen baterai agresif, izinkan Saku berjalan di latar belakang.
 
 ## Cadangan & Pemulihan
 - **Cadangkan Data** di tab **Atur** menyimpan seluruh riwayat pemasukan dan pengeluaran, kategori, batas anggaran, serta preferensi tampilan ke file JSON pilihan Anda.

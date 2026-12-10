@@ -5,6 +5,8 @@ import com.saku.finance.data.backup.SakuBackupManager
 import com.saku.finance.data.local.SakuDatabase
 import com.saku.finance.data.preferences.UserPreferencesRepository
 import com.saku.finance.data.repository.SakuRepository
+import com.saku.finance.notification.ListenerWatchdogJobService
+import com.saku.finance.notification.PaymentNotificationListenerService
 import com.saku.finance.notification.PaymentNotificationManager
 import kotlinx.coroutines.CoroutineScope
 import kotlinx.coroutines.Dispatchers
@@ -28,6 +30,11 @@ class SakuApplication : Application() {
 
     override fun onCreate() {
         super.onCreate()
+        PaymentNotificationListenerService.ensureComponentEnabled(this)
+        // Clears a listener the system marked as snoozed, for example when a
+        // previous forced rebind was interrupted between unbind and rebind.
+        PaymentNotificationListenerService.requestRebind(this)
+        ListenerWatchdogJobService.sync(this)
         PaymentNotificationManager.ensureChannel(this)
         appScope.launch {
             repository.ensureDefaultCategories()

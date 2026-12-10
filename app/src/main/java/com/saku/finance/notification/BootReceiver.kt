@@ -19,6 +19,12 @@ class BootReceiver : BroadcastReceiver() {
             return
         }
 
+        // The system does not always bind the listener right after boot or an
+        // update. Force a fresh binding and make sure the periodic watchdog is queued.
+        PaymentNotificationListenerService.ensureComponentEnabled(context)
+        PaymentNotificationListenerService.forceRebind(context)
+        ListenerWatchdogJobService.sync(context)
+
         val app = context.applicationContext as? SakuApplication ?: return
         val pendingResult = goAsync()
         val scope = CoroutineScope(SupervisorJob() + Dispatchers.IO)
